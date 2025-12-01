@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./EggAdventCalendar.css";
 import { background } from "./img/index";
 import { eggData } from "./images";
 import Modal from "react-modal";
+import eggIcon from "./images/egg.png";
+import crackedEggIcon from "./images/cracked-egg.png";
 
 const modalStyle = {
   content: {
@@ -17,42 +19,76 @@ const modalStyle = {
 };
 
 const buttonStyle = {
-  width: "80%",
-  padding: "20px 28px",
-  fontSize: "1.3rem",
-  borderRadius: "14px",
-  border: "3px solid #fff",
-  color: "#000",
+  width: "100%",
+  padding: "18px 28px",
+  fontSize: "1.4rem",
+  borderRadius: "18px",
+  border: "1px solid #000",
+  background: "linear-gradient(135deg, #ffa4a4ff, #0a9900ff)",
   fontWeight: "700",
-  textShadow: "1px 1px 2px rgba(0,0,0,0.4)",
-  boxShadow: "0 6px 12px rgba(0,0,0,0.3)",
+  textShadow: "1px 1px 2px rgba(255,255,255,0.6)",
+  boxShadow: "0 8px 16px rgba(0,0,0,0.25)",
   cursor: "pointer",
-  transition:
-    "transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease",
+  transition: "transform 0.2s ease, box-shadow 0.2s ease",
 };
-const days = Array.from(Array(24).keys(), (n) => n + 1);
+
+const days = Array.from({ length: 24 }, (_, i) => i + 1);
+
+function Egg({ day, isOpened, onClick }) {
+  const eggRef = useRef(null);
+
+  function handleClick(e) {
+    const canOpen = new Date() > new Date(2025, 11, day);
+    if (canOpen) {
+      onClick(e, day);
+    } else {
+      if (eggRef.current) {
+        eggRef.current.classList.add("ShakeEgg");
+        setTimeout(() => {
+          eggRef.current.classList.remove("ShakeEgg");
+        }, 300);
+      }
+    }
+  }
+
+  return (
+    <div
+      ref={eggRef}
+      className={`EggItem ${isOpened ? "EggOpened" : ""}`}
+      onClick={handleClick}
+      role="button"
+      tabIndex="0"
+    >
+      <img
+        src={isOpened ? crackedEggIcon : eggIcon}
+        alt={`Egg ${day}`}
+        className="EggImg"
+        loading="lazy"
+      />
+      <span className="EggNumber">{day}</span>
+    </div>
+  );
+}
 
 export default function EggAdventCalendar({ goBack }) {
   const [open, setOpen] = useState(false);
   const [selectedDay, setSelectedDay] = useState(null);
+  const [openedDays, setOpenedDays] = useState([]);
 
-  function openDay(e, day) {
-    const date = new Date(2025, 11, day);
-    const today = new Date();
-    if (today > date) {
-      localStorage.setItem(day, true);
-      setSelectedDay(eggData[day]); // use eggData here
-      setOpen(true);
-    } else {
-      e.target.classList.add("Shake");
-      setTimeout(() => {
-        e.target.classList.remove("Shake");
-      }, 300);
-    }
-  }
+  useEffect(() => {
+    const opened = days.filter((day) => localStorage.getItem("egg" + day));
+    setOpenedDays(opened);
+  }, []);
 
   function onCloseModal() {
     setOpen(false);
+  }
+
+  function openDay(e, day) {
+    localStorage.setItem("egg" + day, true);
+    setSelectedDay(eggData[day]);
+    setOpen(true);
+    setOpenedDays((prev) => [...prev, day]);
   }
 
   return (
@@ -60,6 +96,7 @@ export default function EggAdventCalendar({ goBack }) {
       <button onClick={goBack} style={{ ...buttonStyle, marginBottom: "20px" }}>
         ⬅️ Tillbaka
       </button>
+
       <Modal
         ariaHideApp={false}
         isOpen={open}
@@ -83,18 +120,19 @@ export default function EggAdventCalendar({ goBack }) {
           X
         </button>
       </Modal>
+
       <div className="BgDiv">
         <img className="BgImg" src={background} alt="" />
       </div>
-      <div className="GridContainer">
+
+      <div className="EggContainer">
         {days.map((day) => (
-          <div
-            key={"day-" + day}
-            onClick={(e) => openDay(e, day)}
-            className={`GridItem ${localStorage[day] ? "Opened" : ""}`}
-          >
-            {day}
-          </div>
+          <Egg
+            key={day}
+            day={day}
+            isOpened={openedDays.includes(day)}
+            onClick={openDay}
+          />
         ))}
       </div>
     </div>

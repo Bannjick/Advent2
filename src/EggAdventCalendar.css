@@ -1,59 +1,57 @@
-.fact-text {
-  white-space: pre-wrap;
-  font-size: 16px;
-  text-align: left;
-  margin-top: 10px;
-}
-.calendar-container {
-  text-align: center;
-  padding: 20px;
-}
-
-.egg-grid {
+.EggContainer {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.egg-button {
-  background-color: #fceabb;
-  border: 2px solid #d4a373;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal-content {
-  background: rgb(0, 0, 0);
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px;
+  justify-items: center;
   padding: 20px;
-  border-radius: 10px;
-  text-align: center;
 }
 
-.modal-content img {
-  max-width: 100%;
-  height: auto;
-}
-
-.close {
-  position: absolute;
-  top: 10px;
-  right: 20px;
-  font-size: 28px;
+.EggItem {
+  position: relative;
   cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.EggImg {
+  width: 100px;
+  height: auto;
+  display: block;
+}
+
+.EggItem:hover .EggImg {
+  transform: scale(1.05);
+}
+
+.EggNumber {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+  pointer-events: none;
+}
+
+.ShakeEgg {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
