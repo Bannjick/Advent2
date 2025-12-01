@@ -1,0 +1,126 @@
+.App {
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff 0 20px,
+    #ffffff 20px 40px,
+    #d90429 40px 60px,
+    #d90429 60px 80px,
+    #2f9e44 80px 100px,
+    #2f9e44 100px 120px
+  );
+  filter: blur(10px);
+  z-index: -1; /* keep it behind your content */
+}
+
+.BgImg {
+  filter: opacity(0);
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.BgDiv {
+  height: 0;
+}
+
+.GridContainer {
+  width: 95%;
+  position: relative;
+  padding: 15px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  box-sizing: border-box;
+}
+
+.GridItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  border-radius: 25px;
+  padding: 20px;
+  font-size: 5vw; /* scales with viewport width */
+  text-align: center;
+  text-shadow: 2px 2px 5px rgb(0, 0, 0);
+  transition: all 0.4s ease-in-out;
+  cursor: pointer;
+}
+
+.GridItem:hover {
+  transform: scale(1.05);
+}
+
+.Opened {
+  background-color: rgba(34, 168, 0, 0.62);
+}
+
+.Shake {
+  animation: Shake 0.3s;
+  background-color: rgba(255, 0, 0, 0.868);
+}
+
+.Button {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background-color: #fff;
+  border-radius: 24px;
+  border-style: none;
+  box-shadow: rgba(0, 0, 0, 0.389) 0 3px 5px -1px,
+    rgba(0, 0, 0, 0.319) 0 6px 10px 0, rgba(0, 0, 0, 0.25) 0 1px 18px 0;
+  color: #3c4043;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  height: 38px;
+  padding: 2px 20px;
+  text-align: center;
+}
+
+.ModalContent {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: large;
+  font-weight: 300;
+  max-height: fit-content;
+}
+
+.ModalContent img {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes Shake {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(-30deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
